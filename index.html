@@ -573,6 +573,18 @@ a.cs-item:hover,a.cs-item:focus-visible{background:rgba(79,70,229,0.06);outline:
 
 /* Footer links sit on the dark band: keep their original grey */
 .site-footer .footer-link{color:#6B7280}
+/* Pop-up viewer for images and videos */
+.lb{position:fixed;inset:0;z-index:1000;display:none;align-items:center;justify-content:center;padding:56px 32px 32px;background:rgba(10,10,14,0.88)}
+.lb.is-open{display:flex}
+.lb-body{max-width:100%;max-height:100%;display:flex;align-items:center;justify-content:center}
+.lb-body img,.lb-body video{display:block;max-width:calc(100vw - 64px);max-height:calc(100vh - 88px);width:auto;height:auto;border-radius:10px;background:#0B0B12;box-shadow:0 24px 80px rgba(0,0,0,0.5)}
+.lb-close{position:fixed;top:14px;right:18px;width:40px;height:40px;border:0;border-radius:50%;background:rgba(255,255,255,0.14);color:#FFFFFF;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
+.lb-close:hover{background:rgba(255,255,255,0.26)}
+.lb-close:focus-visible{outline:2px solid #FFFFFF;outline-offset:2px}
+.lb-close svg{width:18px;height:18px}
+[data-lb]{cursor:zoom-in}
+html.lb-lock{overflow:hidden}
+@media (max-width:640px){.lb{padding:56px 12px 12px}.lb-body img,.lb-body video{max-width:calc(100vw - 24px)}}
 </style>
 </head>
 <body>
@@ -958,6 +970,82 @@ a.cs-item:hover,a.cs-item:focus-visible{background:rgba(79,70,229,0.06);outline:
   });
   zone.addEventListener('mouseleave',function(){
     card.classList.remove('tilting'); card.style.transform=''; card.style.boxShadow='';
+  });
+})();
+</script>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Enlarged view" aria-hidden="true">
+  <button class="lb-close" id="lbClose" type="button" aria-label="Close"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 3l12 12M15 3L3 15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+  <div class="lb-body" id="lbBody"></div>
+</div>
+<script>
+(function(){
+  var lb=document.getElementById('lb'),body=document.getElementById('lbBody'),closeBtn=document.getElementById('lbClose');
+  if(!lb) return;
+  var lastFocus=null,srcVideo=null,resume=false;
+  function open(node,label){
+    lastFocus=document.activeElement;
+    body.innerHTML='';body.appendChild(node);
+    lb.setAttribute('aria-label',label||'Enlarged view');
+    lb.classList.add('is-open');lb.setAttribute('aria-hidden','false');
+    document.documentElement.classList.add('lb-lock');
+    closeBtn.focus();
+  }
+  function close(){
+    if(!lb.classList.contains('is-open')) return;
+    var pv=body.querySelector('video');
+    if(pv){try{pv.pause();if(srcVideo) srcVideo.currentTime=pv.currentTime;}catch(e){}}
+    body.innerHTML='';
+    lb.classList.remove('is-open');lb.setAttribute('aria-hidden','true');
+    document.documentElement.classList.remove('lb-lock');
+    if(srcVideo&&resume){var p=srcVideo.play();if(p&&p.catch)p.catch(function(){});}
+    srcVideo=null;resume=false;
+    if(lastFocus&&lastFocus.focus){try{lastFocus.focus();}catch(e){}}
+  }
+  function openImage(src,alt){var im=new Image();im.src=src;im.alt=alt||'';open(im,alt);}
+  function openVideo(v){
+    var s=v.currentSrc||v.getAttribute('src')||(v.querySelector('source')||{}).src;if(!s) return;
+    srcVideo=v;resume=!v.paused&&!v.hasAttribute('controls');
+    var t=0;try{t=v.currentTime||0;}catch(e){}
+    v.pause();
+    var pv=document.createElement('video');
+    pv.src=s;pv.controls=true;pv.playsInline=true;pv.muted=v.muted;pv.loop=v.loop;
+    if(v.poster) pv.poster=v.poster;
+    pv.setAttribute('aria-label',v.getAttribute('aria-label')||'Video');
+    pv.addEventListener('loadedmetadata',function(){try{pv.currentTime=t;}catch(e){}var p=pv.play();if(p&&p.catch)p.catch(function(){});},{once:true});
+    open(pv,v.getAttribute('aria-label'));
+  }
+  // images
+  var links=document.querySelectorAll('main figure a[href$=".webp"],main figure a[href$=".png"],main figure a[href$=".jpg"]');
+  Array.prototype.forEach.call(links,function(a){
+    a.setAttribute('data-lb','');a.removeAttribute('target');
+    a.addEventListener('click',function(e){
+      if(e.metaKey||e.ctrlKey||e.shiftKey||e.button) return;
+      e.preventDefault();var im=a.querySelector('img');openImage(a.getAttribute('href'),im?im.alt:'');
+    });
+  });
+  var imgs=document.querySelectorAll('main figure img');
+  Array.prototype.forEach.call(imgs,function(im){
+    if(im.closest('a')) return;
+    if(/\.svg(\?|$)/.test(im.getAttribute('src')||'')) return;
+    im.setAttribute('data-lb','');im.tabIndex=0;im.setAttribute('role','button');
+    function go(){openImage(im.currentSrc||im.src,im.alt);}
+    im.addEventListener('click',go);
+    im.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();go();}});
+  });
+  // videos: a click on the picture opens the viewer; the control bar keeps working
+  Array.prototype.forEach.call(document.querySelectorAll('main video'),function(v){
+    v.setAttribute('data-lb','');
+    v.addEventListener('click',function(e){
+      if(v.controls){var r=v.getBoundingClientRect();if(e.clientY>r.bottom-64) return;}
+      e.preventDefault();e.stopImmediatePropagation();openVideo(v);
+    },true);
+  });
+  closeBtn.addEventListener('click',close);
+  lb.addEventListener('click',function(e){if(e.target===lb||e.target===body) close();});
+  document.addEventListener('keydown',function(e){
+    if(!lb.classList.contains('is-open')) return;
+    if(e.key==='Escape'){e.preventDefault();close();}
+    else if(e.key==='Tab'){var pv=body.querySelector('video');if(!pv){e.preventDefault();closeBtn.focus();}}
   });
 })();
 </script>
