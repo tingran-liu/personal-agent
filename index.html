@@ -619,14 +619,14 @@ a.cs-item:hover,a.cs-item:focus-visible{background:rgba(79,70,229,0.06);outline:
 <div class="reveal">
 <h4 class="h4" style="margin-bottom:14px;">Webex Calling + Personal Agent</h4>
 <p class="body">Personal Agent is an AI agent for an individual employee. When you can’t pick up, it answers your calls, works out who’s calling and why, flags what’s urgent, and takes action, like taking a message or booking a follow-up.</p>
-<p class="body" style="margin-top:14px;">It was announced at WebexOne 2026. Unlike AI Receptionist, which an admin sets up for a whole business, Personal Agent is set up by the person whose calls it handles.</p>
+<p class="body" style="margin-top:14px;">It was announced at WebexOne 2026. An admin creates a Personal Agent template in AI Agent Studio and assigns it to people. Each person then turns it on and tailors it in their own Webex App, which is the part this case study covers.</p>
 </div>
 <div class="reveal" id="role" style="scroll-margin-top:100px;">
 <h4 class="h4" style="margin-bottom:14px;">My Role</h4>
 <p class="draft-flag" style="display:block;width:max-content;max-width:100%">Draft — confirm role, partners, and dates</p>
 <p class="body">I designed the Personal Agent experience for calling, end to end: from the first setup conversation, to the moment an urgent call interrupts a meeting, to reviewing what the agent did afterwards.</p>
 <ul class="ownership-list">
-<li class="ownership-item"><span class="ownership-arrow">→</span>Guided setup inside the Webex AI assistant</li>
+<li class="ownership-item"><span class="ownership-arrow">→</span>Admin template and user assignment in AI Agent Studio (designed, not shown here)</li><li class="ownership-item"><span class="ownership-arrow">→</span>Guided setup inside the Webex AI assistant</li>
 <li class="ownership-item"><span class="ownership-arrow">→</span>Screening rules, actions, and urgency</li>
 <li class="ownership-item"><span class="ownership-arrow">→</span>Greeting and voice for callers</li>
 <li class="ownership-item"><span class="ownership-arrow">→</span>Urgent call alert with live transcript</li>
@@ -641,11 +641,11 @@ a.cs-item:hover,a.cs-item:focus-visible{background:rgba(79,70,229,0.06);outline:
 </div>
 </div>
 <div class="reveal">
-<h4 class="h4" style="margin-bottom:8px;">The Problem in One Sentence</h4>
+<h4 class="h4" style="margin-bottom:8px;">The Problem</h4>
 <p class="body-lg" style="margin-top:8px;">Important calls get missed while people are in meetings, and nobody can tell which missed call actually mattered.</p>
 </div>
 <div class="reveal">
-<h4 class="h4" style="margin-bottom:16px;">TL;DR</h4>
+<h4 class="h4" style="margin-bottom:16px;">At a glance</h4>
 <div class="before-after">
 <div class="ba-col ba-col--before"><p class="ba-label ba-label--before">Before</p><ul class="ba-list">
 <li class="ba-item">Calls go to voicemail while you’re busy</li>
@@ -669,10 +669,10 @@ a.cs-item:hover,a.cs-item:focus-visible{background:rgba(79,70,229,0.06);outline:
 </section>
 <section class="section--dark stats-break">
 <div style="max-width:860px;margin:0 auto;padding:0 64px;width:100%;">
-<p class="stats-break-heading">The shape of the work, before you read the story.</p>
+<p class="stats-break-heading">The work in numbers.</p>
 <div class="stats-dark-grid">
 <div class="stat-dark-block reveal"><span class="stat-dark-number">5</span><span class="stat-dark-label">Setup steps</span><p class="stat-dark-context">Answered in a chat, not a settings page.</p></div>
-<div class="stat-dark-block reveal"><span class="stat-dark-number">&lt;5</span><span class="stat-dark-label">Minutes to set up</span><p class="stat-dark-context">No code, no admin needed.</p></div>
+<div class="stat-dark-block reveal"><span class="stat-dark-number">&lt;5</span><span class="stat-dark-label">Minutes to set up</span><p class="stat-dark-context">Once an admin has assigned it.</p></div>
 <div class="stat-dark-block reveal"><span class="stat-dark-number">3</span><span class="stat-dark-label">Moments designed</span><p class="stat-dark-context">Setup, the urgent call, and the review.</p></div>
 </div>
 </div>
@@ -684,7 +684,7 @@ a.cs-item:hover,a.cs-item:focus-visible{background:rgba(79,70,229,0.06);outline:
 <h4 class="h4" style="margin-bottom:8px;color:var(--color-text-secondary);font-weight:500;">Guided setup in the Webex AI assistant</h4>
 <div class="grid-asymmetric" style="margin-top:40px;">
 <div class="pillar-text">
-<div class="pillar-problem-callout"><span class="label">The problem it solved</span><p class="body">Personal Agent is set up by everyday employees, not admins. A dense settings page would ask them to think like a phone-system admin before they’d trust an AI with their calls.</p></div>
+<div class="pillar-problem-callout"><span class="label">The problem it solved</span><p class="body">Once an admin assigns it, Personal Agent is personalized by everyday employees, not admins. A dense settings page would ask them to think like a phone-system admin before they’d trust an AI with their calls.</p></div>
 <p class="body"><span class="label" style="display:block;margin-bottom:6px;">The design decision</span>Start setup from a single prompt in the Webex AI assistant. The agent explains what it can do, then walks through 3–5 short questions as cards in the chat, each one answerable in a tap.</p>
 <ul class="pillar-bullets"><li class="pillar-bullet">Sets expectations up front: 3–5 questions, under 5 minutes</li><li class="pillar-bullet">One question per card, with clear Step labels</li><li class="pillar-bullet">Every card also takes free text or voice for extra instructions</li><li class="pillar-bullet">Back and Next keep the flow reversible</li></ul>
 <p class="pillar-tradeoff"><span class="label" style="color:#6B7280;">Trade-off →</span> Structured cards keep answers precise; the open text field keeps room for what the options don’t cover. Each card has both.</p>
@@ -704,7 +704,7 @@ a.cs-item:hover,a.cs-item:focus-visible{background:rgba(79,70,229,0.06);outline:
 <section class="pillar-section pillar-section--white" id="when">
 <div class="container">
 <span class="tag tag--accent section-tag">Steps 01–02 — When it steps in</span>
-<h2 class="h2" style="margin-bottom:8px;">Busy means what you already say it means.</h2>
+<h2 class="h2" style="margin-bottom:8px;">Availability defined by existing Webex statuses.</h2>
 <h4 class="h4" style="margin-bottom:20px;color:var(--color-text-secondary);font-weight:500;">Screening rules</h4>
 <div class="pillar-problem-callout" style="max-width:640px;"><span class="label">The problem it solved</span><p class="body">“Screen my calls when I’m unavailable” is easy to say and hard to define. Inventing a new set of rules would mean people configure their availability twice.</p></div>
 <p class="body section-intro"><span class="label" style="display:block;margin-bottom:6px;">The design decision</span>Ask first whether the agent should screen always or only when unavailable, then define “unavailable” using the Webex statuses people already set every day: in a meeting, on a call, Busy, Do Not Disturb, Away, Quiet hours, or Inactive.</p>
@@ -718,9 +718,9 @@ a.cs-item:hover,a.cs-item:focus-visible{background:rgba(79,70,229,0.06);outline:
 <section class="pillar-section pillar-section--dark" id="actions">
 <div class="container">
 <span class="tag tag--gray section-tag" style="background:rgba(255,255,255,0.1);color:rgba(255,255,255,0.7);border-color:rgba(255,255,255,0.12)">Step 03 — What it can do</span>
-<h2 class="h2" style="margin-bottom:8px;">Show what it will touch.</h2>
+<h2 class="h2" style="margin-bottom:8px;">Show which apps each action uses.</h2>
 <h4 class="h4" style="color:rgba(255,255,255,0.7);margin-bottom:8px;">Agent actions</h4>
-<div style="background:rgba(79,70,229,0.15);border-left:2px solid #6366F1;padding:16px 20px;border-radius:0 8px 8px 0;margin:20px 0;max-width:640px;"><span class="label" style="display:block;margin-bottom:6px;color:rgba(255,255,255,0.5);">The problem it solved</span><p class="body" style="color:rgba(255,255,255,0.8);">An agent that acts on your behalf can schedule meetings and write to your systems. People need to see exactly which actions and which apps are involved before they say yes.</p></div>
+<div style="background:rgba(79,70,229,0.15);border-left:2px solid #6366F1;padding:16px 20px;border-radius:0 8px 8px 0;margin:20px 0;max-width:640px;"><span class="label" style="display:block;margin-bottom:6px;color:rgba(255,255,255,0.5);">The problem it solved</span><p class="body" style="color:rgba(255,255,255,0.8);">An agent that acts on your behalf can schedule meetings and write to your systems. People need to see exactly which actions and which apps are involved before they agree.</p></div>
 <p class="body" style="max-width:640px;color:rgba(255,255,255,0.65);"><span class="label" style="display:block;margin-bottom:6px;color:rgba(255,255,255,0.5);">The design decision</span>List each action in plain language, and show the connected app right beside it, so the permission and the tool are one decision instead of two.</p>
 <div class="integ-grid">
 <div class="integ-card reveal"><p class="integ-kind">Notify</p><p class="integ-title">Flag urgent calls</p><p class="integ-body">Alert me with who is calling and why, so I can decide to pick up.</p></div>
@@ -741,10 +741,10 @@ a.cs-item:hover,a.cs-item:focus-visible{background:rgba(79,70,229,0.06);outline:
 <h4 class="h4" style="margin-bottom:20px;color:var(--color-text-secondary);font-weight:500;">Urgency rules</h4>
 <div class="pillar-problem-callout" style="max-width:640px;"><span class="label">The problem it solved</span><p class="body">Every call can’t be urgent, but people shouldn’t have to write rules for every case either. The agent needed sensible defaults and a light way to add what only the person knows.</p></div>
 <p class="body section-intro"><span class="label" style="display:block;margin-bottom:6px;">The design decision</span>The agent detects urgency on its own, such as a caller saying it’s urgent or mentioning a deadline. People can optionally add specific callers and keywords on top.</p>
-<ul class="pillar-bullets"><li class="pillar-bullet">Default: automatic urgency detection, explained in one line</li><li class="pillar-bullet">Add specific people from the directory</li><li class="pillar-bullet">Add keywords, like a project name</li><li class="pillar-bullet">Nothing selected? The button reads Skip instead of Next</li></ul>
+<ul class="pillar-bullets"><li class="pillar-bullet">Default: automatic urgency detection, explained in one line</li><li class="pillar-bullet">Add specific people from the directory</li><li class="pillar-bullet">Add keywords, like a project name</li><li class="pillar-bullet">With nothing selected, the button reads Skip instead of Next</li></ul>
 <p class="pillar-tradeoff" style="max-width:640px;"><span class="label" style="color:#6B7280;">Trade-off →</span> Making this step skippable keeps setup short; the default detection still works without any extra rules.</p>
 <div class="triple-row">
-<figure class="shot reveal "><img src="assets/setup-step4-skip.webp" alt="Nothing selected: Skip, not a dead end." loading="lazy"><figcaption>Nothing selected: Skip, not a dead end.</figcaption></figure>
+<figure class="shot reveal "><img src="assets/setup-step4-skip.webp" alt="With nothing selected, the step can be skipped." loading="lazy"><figcaption>With nothing selected, the step can be skipped.</figcaption></figure>
 <figure class="shot reveal "><img src="assets/setup-step4-add.webp" alt="Choosing an option reveals its action." loading="lazy"><figcaption>Choosing an option reveals its action.</figcaption></figure>
 <figure class="shot reveal "><img src="assets/setup-step4-people.webp" alt="Added people shown inline, with Edit." loading="lazy"><figcaption>Added people shown inline, with Edit.</figcaption></figure>
 </div>
@@ -753,7 +753,7 @@ a.cs-item:hover,a.cs-item:focus-visible{background:rgba(79,70,229,0.06);outline:
 <section class="pillar-section pillar-section--white" id="voice">
 <div class="container">
 <span class="tag tag--accent section-tag">Step 05 — How it sounds</span>
-<h2 class="h2" style="margin-bottom:8px;">Callers meet your agent first.</h2>
+<h2 class="h2" style="margin-bottom:8px;">The agent is the caller’s first impression.</h2>
 <h4 class="h4" style="margin-bottom:8px;color:var(--color-text-secondary);font-weight:500;">Greeting and voice</h4>
 <div class="grid-asymmetric grid-asymmetric--flip" style="margin-top:40px;">
 <figure class="shot reveal "><img src="assets/setup-step5-voice.webp" alt="Step 5: a prefilled greeting and four voices to preview." loading="lazy"><figcaption>Step 5: a prefilled greeting and four voices to preview.</figcaption></figure>
@@ -769,7 +769,7 @@ a.cs-item:hover,a.cs-item:focus-visible{background:rgba(79,70,229,0.06);outline:
 <section class="pillar-section pillar-section--bg" id="review">
 <div class="container">
 <span class="tag tag--accent section-tag">Review &amp; confirm</span>
-<h2 class="h2" style="margin-bottom:8px;">Show the plan before it acts.</h2>
+<h2 class="h2" style="margin-bottom:8px;">Review the full setup before going live.</h2>
 <h4 class="h4" style="margin-bottom:20px;color:var(--color-text-secondary);font-weight:500;">Setup summary</h4>
 <div class="pillar-problem-callout" style="max-width:640px;"><span class="label">The problem it solved</span><p class="body">After five answers, people need to see the whole picture in one place, and hear it, before an agent starts picking up their calls.</p></div>
 <p class="body section-intro"><span class="label" style="display:block;margin-bottom:6px;">The design decision</span>The agent shows its work as it reviews the setup, then plays back every choice in a single summary card with one Edit entry point, a Confirm button, and a Preview test call.</p>
@@ -808,7 +808,7 @@ a.cs-item:hover,a.cs-item:focus-visible{background:rgba(79,70,229,0.06);outline:
 <section class="pillar-section pillar-section--white" id="after">
 <div class="container">
 <span class="tag tag--accent section-tag">06 — After the call</span>
-<h2 class="h2" style="margin-bottom:8px;">Every handled call leaves a trail.</h2>
+<h2 class="h2" style="margin-bottom:8px;">Every handled call is recorded.</h2>
 <h4 class="h4" style="margin-bottom:20px;color:var(--color-text-secondary);font-weight:500;">Recaps, history, and review</h4>
 <div class="pillar-problem-callout" style="max-width:640px;"><span class="label">The problem it solved</span><p class="body">If the agent handles calls quietly, people lose track of what was promised on their behalf. Trust depends on being able to check its work.</p></div>
 <p class="body section-intro"><span class="label" style="display:block;margin-bottom:6px;">The design decision</span>Report back in the places people already look: a notification when they’re free again, labels in call history, a recap with action items on each call, and a chat summary of everything handled.</p>
@@ -826,13 +826,13 @@ a.cs-item:hover,a.cs-item:focus-visible{background:rgba(79,70,229,0.06);outline:
 <figure class="shot reveal shot--wide"><img src="assets/review-handled-calls.webp" alt="Reviewing handled calls in chat, with the follow-up ready to confirm or reschedule." loading="lazy"><figcaption>Reviewing handled calls in chat, with the follow-up ready to confirm or reschedule.</figcaption></figure>
 </div>
 </section>
-<section class="section ai-principles-bg"><div class="container"><span class="tag tag--accent section-tag">Design Principles</span><h2 class="h2" style="margin-bottom:48px;">How I thought about an agent that speaks for you.</h2><div class="principle-block reveal"><p class="principle-num">01</p><div><h4 class="h4 principle-title">Set up in a conversation</h4><p class="principle-body">A few questions in chat replace a settings page, and every answer stays editable.</p></div></div><div class="principle-block reveal"><p class="principle-num">02</p><div><h4 class="h4 principle-title">Use states people already know</h4><p class="principle-body">“Unavailable” reuses Webex statuses instead of inventing new rules.</p></div></div><div class="principle-block reveal"><p class="principle-num">03</p><div><h4 class="h4 principle-title">Show what it will touch</h4><p class="principle-body">Each action names the app it uses, before it’s turned on.</p></div></div><div class="principle-block reveal"><p class="principle-num">04</p><div><h4 class="h4 principle-title">Keep the person in the loop</h4><p class="principle-body">Urgent calls interrupt with context, and the person can answer or instruct the agent at any time.</p></div></div><div class="principle-block reveal"><p class="principle-num">05</p><div><h4 class="h4 principle-title">Every action leaves a trail</h4><p class="principle-body">Labels, recaps, and action items show exactly what was done on the person’s behalf.</p></div></div></div></section>
+<section class="section ai-principles-bg"><div class="container"><span class="tag tag--accent section-tag">Design Principles</span><h2 class="h2" style="margin-bottom:48px;">How I thought about an agent that speaks for you.</h2><div class="principle-block reveal"><p class="principle-num">01</p><div><h4 class="h4 principle-title">Set up in a conversation</h4><p class="principle-body">A few questions in chat replace a settings page, and every answer stays editable.</p></div></div><div class="principle-block reveal"><p class="principle-num">02</p><div><h4 class="h4 principle-title">Use states people already know</h4><p class="principle-body">“Unavailable” reuses Webex statuses instead of inventing new rules.</p></div></div><div class="principle-block reveal"><p class="principle-num">03</p><div><h4 class="h4 principle-title">Show which apps each action uses</h4><p class="principle-body">Each action names the app it uses, before it’s turned on.</p></div></div><div class="principle-block reveal"><p class="principle-num">04</p><div><h4 class="h4 principle-title">Keep the person in the loop</h4><p class="principle-body">Urgent calls interrupt with context, and the person can answer or instruct the agent at any time.</p></div></div><div class="principle-block reveal"><p class="principle-num">05</p><div><h4 class="h4 principle-title">Every action is recorded</h4><p class="principle-body">Labels, recaps, and action items show exactly what was done on the person’s behalf.</p></div></div></div></section>
 <section id="outcome" class="section">
 <div class="container">
 <div class="section-intro-block">
 <span class="tag tag--accent section-tag">07 — What’s next</span>
 <p class="draft-flag" style="display:block;width:max-content;max-width:100%">Draft — add validation and results</p>
-<h2 class="h2" style="margin-bottom:16px;">From WebexOne stage to shipping.</h2>
+<h2 class="h2" style="margin-bottom:16px;">From announcement to availability.</h2>
 <p class="body-lg">Personal agents for Webex Calling were announced at WebexOne 2026, with availability planned for the first half of calendar 2027.</p>
 </div>
 <div class="split-screen">
@@ -869,7 +869,7 @@ a.cs-item:hover,a.cs-item:focus-visible{background:rgba(79,70,229,0.06);outline:
 <div class="container">
 <h3 class="h3" style="margin-bottom:0;">Human impact.</h3>
 <div class="impact-grid">
-<div class="impact-card reveal"><p class="impact-role">Employees</p><h4 class="h4" style="margin-bottom:12px;">Focus without missing out</h4><p class="body">They stay in their meeting, knowing the calls that matter will still reach them.</p></div>
+<div class="impact-card reveal"><p class="impact-role">Employees</p><h4 class="h4" style="margin-bottom:12px;">Focus without missing important calls</h4><p class="body">They stay in their meeting, knowing the calls that matter will still reach them.</p></div>
 <div class="impact-card reveal"><p class="impact-role">Callers</p><h4 class="h4" style="margin-bottom:12px;">Heard, not sent to voicemail</h4><p class="body">They explain what they need and leave with a next step.</p></div>
 <div class="impact-card reveal"><p class="impact-role">Teams</p><h4 class="h4" style="margin-bottom:12px;">Fewer dropped follow-ups</h4><p class="body">Action items from every handled call land in one place.</p></div>
 </div>
