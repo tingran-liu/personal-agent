@@ -10,7 +10,7 @@
 <link rel="apple-touch-icon" href="https://work.tingranliu.com/favicon.png?v=2">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,300;1,6..72,300&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@100;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,300;1,6..72,300&display=swap" rel="stylesheet">
 <style>
 /* ── Design tokens ───────────── */
 :root{
@@ -154,6 +154,7 @@ ul,ol{padding:0}
 .stat-dark-block:first-child{border-left:none;padding-left:0}
 .stat-dark-block:last-child{padding-right:0}
 .stat-dark-number{font-family:var(--font-mono);font-size:72px;font-weight:500;color:#FFFFFF;line-height:1;letter-spacing:-0.03em}
+.stat-thin{font-weight:100;margin-right:0.04em}
 .stat-dark-label{font-size:15px;color:rgba(255,255,255,0.65);font-weight:500}
 .stat-dark-context{font-size:13px;color:rgba(255,255,255,0.62);margin-top:4px}
 
@@ -674,7 +675,7 @@ a.cs-item:hover,a.cs-item:focus-visible{background:rgba(79,70,229,0.06);outline:
 <p class="stats-break-heading">The work in numbers.</p>
 <div class="stats-dark-grid">
 <div class="stat-dark-block reveal"><span class="stat-dark-number">5</span><span class="stat-dark-label">Setup steps</span><p class="stat-dark-context">Answered in a chat, not a settings page.</p></div>
-<div class="stat-dark-block reveal"><span class="stat-dark-number">&lt;5</span><span class="stat-dark-label">Minutes to set up</span><p class="stat-dark-context">No code, once an admin has assigned it.</p></div>
+<div class="stat-dark-block reveal"><span class="stat-dark-number"><span class="stat-thin">&lt;</span>5</span><span class="stat-dark-label">Minutes to set up</span><p class="stat-dark-context">No code, once an admin has assigned it.</p></div>
 <div class="stat-dark-block reveal"><span class="stat-dark-number">3</span><span class="stat-dark-label">Moments designed</span><p class="stat-dark-context">Setup, the urgent call, and the review.</p></div>
 </div>
 </div>
